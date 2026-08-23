@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            shearch and filter 
+        </title>
+    </head>
+<body>
+    
+    <h1>Shearch and filter </h1>
+    <form method='get' class="search_form">
+        <input type="text"  placeholder="shearch...." value="{{ category }}">
+        <select name="category">
+            <option value="">All category</option>
+            <option value="django"{%if category == 'django'%}selected{%endif%}>Django</option>
+            <option value="admin"{%if  category == 'admin'%}selected{%endif%}>Admin</option>
+            <option value="react"{%if  category == 'react'%}selected{%endif%}>React</option>
+            <option value="new"{%if  category == 'new'%}selected{%endif%}>new</option>
+        </select>
+        <button type="submit">shearch</button>
+    </form>
+    <ul>
+        {%for post in posts %}
+        <li>
+            <h2>{{post.title}}</h2>
+            <p>{{post.content}}</p>
+            <p><strong>category:</strong>{{post.category}}</p>
+        </li>
+        {%empty%}
+            <li>No post available</li>
+        {%endfor%}
+    </ul>
+</body>
+<html>

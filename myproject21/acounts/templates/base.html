@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auth Demo</title>
+</head>
+<body>
+    {%if messages%}
+    <ul>
+        {%for message in messages%}
+        <li>{{message}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {%if user.is_authenticated%}
+    logged in as{{user.username}}|<a href="{%url 'logout'%}">logout</a>
+    {% else %}
+    <a href="{%url 'login'%}">loging<a>|<a href="{%url "register"%}">signup</a>
+    {%endif%}
+    <hr>
+    {%block content %}
+    {% endblock %}
+</body>
+<html>

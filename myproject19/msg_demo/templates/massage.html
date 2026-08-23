@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Massage debug</title>
+    <style>
+        .debug{color:blue;}
+        .info{color:orange;}
+        .success{color:yellow;}
+        .error{color:red;}
+    </style>
+</head>
+
+<body>
+    <h1>All Massage data </h1>
+    {%if messages%}
+    <ul>
+        {%for massage in messages%}
+        <li class="{{massage.tags}}">
+        <p>{{massage}}</p>
+        <li>
+            {% endfor %}
+    </ul>
+    {% else %} 
+    <p>  not found</P>
+    {% endif %}
+</body>
+</html>

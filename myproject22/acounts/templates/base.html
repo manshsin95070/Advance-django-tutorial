@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>image upload</title>
+</head>
+<body>
+    <button><a href="{%url 'upload_file'%}">Upload profile</a></button>
+    <button><a href="{%url 'profile_view'%}">view</a></button>
+    <hr>
+    {%if messages%}
+    <ul>
+        {%for message in messages%}
+        <li>{{message}}</li>
+        {%endfor%}
+    </ul>
+    {%endif%}
+    {%block content%}
+    {% endblock %}
+</body>
+</html>

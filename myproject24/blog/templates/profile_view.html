@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{%block content%}
+<h1>View Profile picture</h1>
+<ul>
+{%for profiles in profile%}
+
+    <li>
+        {{profiles.name}}
+        <img src="{{profiles.image.url}}" width="200"></img>
+    </li>
+{%endfor%}
+</ul>
+{% endblock %}
